@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雪山下的发酵士2026年的66种色彩</title>
+<style>
+:root{--bg:#F5F1E8;--fg:#2B2723;--mut:#8A8176;--ring:rgba(0,0,0,.14);--ov:rgba(245,241,232,.88);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0C0E;--fg:#EEE8DD;--mut:#8D867C;--ring:rgba(255,255,255,.16);--ov:rgba(13,12,14,.88);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0C0E;--fg:#EEE8DD;--mut:#8D867C;--ring:rgba(255,255,255,.16);--ov:rgba(13,12,14,.88);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#glow{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(70% 55% at 50% 0%,var(--g,transparent),transparent 72%)}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:56px 20px 40px}
+header{text-align:center}
+.eye{font-size:11px;letter-spacing:.42em;color:var(--mut);text-transform:uppercase}
+h1{margin:0;font-weight:300;font-size:clamp(16px,4vw,26px);letter-spacing:.1em;line-height:1.7}
+.sub{font-size:13px;letter-spacing:.24em;color:var(--mut);margin:0}
+.hint{font-size:12px;color:var(--mut);letter-spacing:.12em;margin:22px 0 46px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:30px 12px}
+.it{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;opacity:0;animation:in .8s ease forwards;animation-delay:calc(var(--i)*22ms)}
+.it:focus-visible .dot{outline:2px solid var(--fg);outline-offset:4px}
+.dot{width:100%;max-width:84px;aspect-ratio:1;background:var(--c);box-shadow:inset 0 0 0 1px var(--ring)}
+.it:hover .dot{box-shadow:inset 0 0 0 1px var(--fg)}
+.nm{font-size:11.5px;line-height:1.55;letter-spacing:.05em;max-width:100%;padding:0 2px}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+footer{margin-top:70px;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--mut);line-height:2}
+#th{position:absolute;top:18px;right:18px;all:unset;cursor:pointer;color:var(--mut);font-size:18px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ring)}
+#th{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px}
+.ov{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--ov);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);animation:fade .35s ease}
+.ov[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;max-width:420px}
+.big{width:min(56vw,250px);aspect-ratio:1;background:var(--c);box-shadow:inset 0 0 0 1px var(--ring)}
+.big-nm{font-size:clamp(24px,6vw,34px);font-weight:300;letter-spacing:.12em;line-height:1.4}
+.meta{font-size:12px;letter-spacing:.24em;color:var(--mut)}
+.nav{display:flex;gap:26px;margin-top:6px}
+.nav button,.x{all:unset;cursor:pointer;color:var(--mut);font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ring)}
+.nav button:hover,.x:hover{color:var(--fg)}
+.x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font-size:22px}
+@media (min-width:700px){.nm{font-size:13px}.grid{gap:38px 16px}}
+@media (prefers-reduced-motion:reduce){.it{animation:none;opacity:1}.dot{transition:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<main>
+<button id="th" aria-label="切换明暗">◐</button>
+<header>
+<h1>雪山下的发酵士2026年的66种色彩</h1>
+</header>
+<p class="hint">点击色块，查看名字</p>
+<div class="grid" id="g"></div>
+<footer>色值依据名称与实拍近似取色</footer>
+</main>
+<div class="ov" id="ov" hidden>
+<button class="x" id="cl" aria-label="关闭">×</button>
+<div class="card">
+<div class="big" id="bg"></div>
+<div class="big-nm" id="bn"></div>
+<div class="meta" id="bm"></div>
+<div class="nav"><button id="pv" aria-label="上一款">‹</button><button id="nx" aria-label="下一款">›</button></div>
+</div>
+</div>
+<script>
+const D=[["槐花椰子水","#FEEBC6"],["芭乐黄瓜（绿茶版）","#FFA595"],["蜂蜜柠檬生姜","#FFD23F"],["梨抹茶","#9CDC5B"],["塔克拉玛干的月亮","#FF8189"],["墨红玫瑰蓝莓","#A50A1E"],["茉莉大米","#FAF8E3"],["油柑百香果","#F3F8C2"],["玫瑰苹果","#FFB587"],["夏日终曲","#CB0052"],["芭乐黄瓜（大红袍版）","#FF9A41"],["橙子玫瑰绿茶","#FFA20A"],["柑橘柠檬油柑","#FFB269"],["玫瑰陈皮","#FF7448"],["雪山下","#E7FFEA"],["滨崎步","#FF5B70"],["巫师","#E8035B"],["No vacation in summer","#FFB90A"],["新女友","#DA348F"],["安纳普尔纳","#FCFFE6"],["雪山之心","#FF6060"],["白色球鞋","#FFB9BD"],["少女心事","#FF80CC"],["葡萄成熟时","#701C47"],["圣血","#B2002A"],["众神之路","#A13B3A"],["酒神小姐","#E9FF69"],["康普茶之神","#E6FFB9"],["THE ROOT","#FFFFF0"],["玫瑰骑士","#FF7B69"],["巫师（中东版）","#D90154"],["海棠果人参","#FDF3F3"],["巧克力","#F00349"],["草莓啤酒花","#FF5105"],["荔枝黄皮茉莉古树绿茶","#F6FF8C"],
+["凤梨百香果","#F6C945"],["柑橘木姜子","#F8B551"],["梨油柑桂花白茶","#EFE1A2"],["龙眼茉莉","#F1DDB3"],["黄桃蜜桃","#F9BD7B"],["黑米莓果","#4A1E40"],["茉莉红茶夏黑葡萄","#5E2A5C"],["墨红玫瑰苹果","#B8203B"],["墨红玫瑰巨峰与夏黑葡萄","#66204D"],["茉莉雪芽","#EEF3D8"],["桂花梨干椰子","#F2DCA8"],["紫苏葡萄","#92305F"],["杨梅荔枝","#CE3F5E"],["龙泉水蜜桃茉莉红茶","#F5AA8C"],["陈皮洛神花茉莉红茶","#D0453F"],["杏干椰子","#F5B36A"],["杨桃橙花","#EFE69A"],["西楚啤酒花甜橙香水柠檬皮","#F6A82A"],["荔枝柠檬","#FBF2BA"],["杜松子","#BFD3D6"],["科尔沁梨迷迭香","#DDE5AE"],["柚子花香梨","#F1ECBC"],["柠檬生姜蜂蜜","#F6D977"],["大红袍一发纯茶","#A9591C"],["荔枝红茶","#D98B5A"],["桃子紫苏","#E98A8E"],["芭乐草莓","#F27A8A"],["苹果黄瓜香茅","#CFE8A9"],["杨桃油柑百香果","#EBD95A"],["树莓草莓玫瑰","#DE3A6E"],["树番茄","#D9482B"]];
+function hcl(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),c=mx-mn;let H=0;if(c){H=mx===r?((g-b)/c)%6:mx===g?(b-r)/c+2:(r-g)/c+4;H*=60;if(H<0)H+=360}return{H,c,L:(mx+mn)/2,Y:.2126*r+.7152*g+.0722*b}}
+const X=D.map(d=>({n:d[0],h:d[1],...hcl(d[1])}));
+const BR=['大红袍一发纯茶','荔枝红茶','众神之路'];
+function grp(x){if(x.n==='杜松子')return 4;if(BR.includes(x.n))return 6;if(x.c<.13)return 7;const H=x.H;if(H>=332||H<14)return 0;if(H<44)return 1;if(H<75)return 2;if(H<165)return 3;if(H<250)return 4;return 5}
+const S=X.slice().sort((a,b)=>grp(a)-grp(b)||b.Y-a.Y);
+X.slice().sort((a,b)=>a.Y-b.Y).forEach((x,i)=>x.r=i);
+let ctx;const P=[0,2,4,7,9];
+function tone(x){try{const A=window.AudioContext||window.webkitAudioContext;ctx=ctx||new A();if(ctx.state==='suspended')ctx.resume();const k=Math.floor(x.r/X.length*21),m=48+12*Math.floor(k/5)+P[k%5],f=440*Math.pow(2,(m-69)/12),t=ctx.currentTime,wf=['sine','triangle'][grp(x)%2];[[f,wf,.16],[f*2,'sine',.05]].forEach(([q,w,v])=>{const o=ctx.createOscillator(),a=ctx.createGain();o.type=w;o.frequency.value=q;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(a);a.connect(ctx.destination);o.start(t);o.stop(t+1.5)})}catch(e){}}
+const g=document.getElementById('g'),glow=document.getElementById('glow');
+function tint(c,o){glow.style.setProperty('--g',c);glow.style.opacity=o}
+S.forEach((x,i)=>{const b=document.createElement('button');b.className='it';b.style.setProperty('--c',x.h);b.style.setProperty('--i',i);b.setAttribute('aria-label',x.n);b.innerHTML='<span class="dot"></span><span class="nm">'+x.n+'</span>';
+b.onmouseenter=()=>tint(x.h,.16);b.onmouseleave=()=>tint(x.h,0);b.onclick=()=>show(i);g.appendChild(b)});
+const ov=document.getElementById('ov');let cur=0;
+function show(i){cur=(i+S.length)%S.length;const x=S[cur];ov.hidden=false;ov.style.setProperty('--c',x.h);document.getElementById('bn').textContent=x.n;document.getElementById('bm').textContent='第 '+(cur+1)+' / '+S.length+' 款 · '+x.h;tint(x.h,.3);tone(x)}
+function hide(){ov.hidden=true;glow.style.opacity=0}
+document.getElementById('cl').onclick=hide;
+ov.onclick=e=>{if(e.target===ov)hide()};
+document.getElementById('pv').onclick=()=>show(cur-1);
+document.getElementById('nx').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+document.getElementById('th').onclick=()=>{const r=document.documentElement,now=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=now==='dark'?'light':'dark'};
+</script>
+</body>
+</html>
